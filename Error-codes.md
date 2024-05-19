@@ -23,3 +23,36 @@ The `"library"` property is undefined in the `libman.json` file.
 
 ## LIB007
 The `"provider"` property is undefined in the `libman.json` file.
+
+## LIB008
+The destination of a file is outside the project folder (as determined by the folder containing libman.json).
+
+## LIB009
+The `"version"` specified is not supported by the current LibMan tooling.
+
+## LIB010
+Failed to download a file from the provider.
+
+## LIB011
+An error occurred while deleting library files.
+
+## LIB012
+The destination path contains invalid path characters.
+
+## LIB016
+Two or more destination files in the manifest point to the same path (file conflict).
+
+## LIB018
+The manifest specifies files which do not exist in the library.
+
+## LIB019
+The same library name is specified in multiple library entries.
+
+## LIB020
+An empty file name was specified.  File names must not be empty.
+
+## LIB021
+A library is specified without a destination.
+
+## LIB022
+The libman.json file does not specify a manifest "`version`".
