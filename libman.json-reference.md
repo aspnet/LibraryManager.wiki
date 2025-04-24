@@ -52,7 +52,7 @@ The `fileMappings` feature requires version 3.0 or higher.
 ## Reference
 
 ### version
-Specifies the version of the `libman.json` syntax being used on the file. The only valid value is `"1.0"` at this point, but that may change with future versions.
+Specifies the version of the `libman.json` syntax being used on the file. The only valid values are `"1.0"` and `"3.0"` currently, but that may change with future versions.
 
 **Type**: string
 
