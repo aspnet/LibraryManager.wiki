@@ -23,6 +23,31 @@ This example shows a `libman.json` file with 2 libraries defined - one from the 
 }
 ```
 
+For advanced scenarios, a library can specify `fileMappings` which allow multiple, more complex file installations.  The following example installs the `dist/js` assets to one location and the `dist/css` assets to another location, and the `dist/` folder is omitted in both destinations.
+```
+{
+  "version": "3.0",
+  "libraries": [
+    {
+      "library": "bootstrap@5.3.5",
+      "fileMappings": [ 
+        {
+          "root": "dist/",
+          "destination": "lib/js",
+          "files": [ "js/**" ]
+        },
+        {
+          "root": "dist/",
+          "destination": "lib/css",
+          "files": [ "css/**" ]
+        }
+      ]
+    }
+  ]
+}
+```
+The `fileMappings` feature requires version 3.0 or higher.
+
 ## Reference
 
 ### version
@@ -38,6 +63,7 @@ Use this field to specify a default provider to avoid having to specify the prov
 ### defaultDestination (optional)
 Use this field to specify a default destination to avoid having to specify the destination in the individual library entries (see below). If a package has a `"destination"` property specified, then that will always win over the `"defaultDestination"`.
 
+`defaultDestination` can use `[Name]` and `[Version]` to represent the library name and version of the installed library.  These macros do not apply to other `destination` fields.
 
 **Type**: string (a valid provider id)
 
@@ -56,12 +82,53 @@ The `library` is a identifier for a library that is uniquely identifiable by the
 
 **Type**: string
 
-### packages.destination (required)
-The destination is a folder path relative to the `libman.json` file. It represents the folder you want the library files copied to.
+### libraries.destination
+The destination is a folder path relative to the `libman.json` file. It represents the folder you want the library files copied to.  This field is required if the root property `"defaultDestination"` is not set.  If a fileMapping has a destination set, it will win over this value.
 
 **Type**: string
 
-### packages.files (required by some providers)
+### libraries.files (optional)
 The files array is a list of files from the individual library you wish to copy to your project. It allows you to copy just the files from the library you need. Some providers leaves the `files` array optional which means that when not specified, all files from the library will be copied to the project.
 
 **Type**: array of string
+
+### libraries.fileMappings (optional)
+This fileMappings array allows more complex ways to map files from the library into your project.  It can take multiple subsets of files and install them independently.
+
+### libraries.fileMappings.root
+The `root` property defines a starting directory within the library.  This affects which files are included, as well as the destination path - the relative path prefix is preserved when files are installed, but the root segments are omitted.
+
+For example, given a library:
+```
+SampleLibrary@1.0.0
+  - Folder
+    - SubFolder
+      * subFolderFile.js
+    * folderFile.js
+  * rootFile.js
+```
+
+A fileMapping which specifies the root as `Folder` would omit that portion from the `files` patterns specified.  
+Example:
+```
+{
+    "root": "Folder/",
+    "destination": "lib/Sample",
+    "files": [
+      **/*.js
+    ]
+}
+```
+This fileMapping would install files `lib/Sample/folderFile.js` and `lib/Sample/SubFolder/subFolder.js`
+
+**Type**: string
+
+### libraries.fileMappings.files (optional)
+This specifies which files are included in the mapping.  If omitted, the mapping will contain all files in the library.  If `root` is specified on the fileMapping, then all file names in this array are determined relative to that subpath of the library.
+
+**Type**: array of string
+
+### libraries.fileMappings.destination
+This specifies the destination relative to the project where the files in this mapping should be installed.  It is optional if either `libraries.destination` is set, or if the root `"defaultDestination"` is set.
+
+**Type**: string
