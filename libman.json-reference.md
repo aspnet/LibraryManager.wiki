@@ -24,7 +24,7 @@ This example shows a `libman.json` file with 2 libraries defined - one from the 
 ```
 
 For advanced scenarios, a library can specify `fileMappings` which allow multiple, more complex file installations.  The following example installs the `dist/js` assets to one location and the `dist/css` assets to another location, and the `dist/` folder is omitted in both destinations.
-```
+```json
 {
   "version": "3.0",
   "libraries": [
@@ -96,7 +96,7 @@ The files array is a list of files from the individual library you wish to copy 
 ### libraries.fileMappings (optional)
 This fileMappings array allows more complex ways to map files from the library into your project.  It can take multiple subsets of files and install them independently.
 
-### libraries.fileMappings.root
+### libraries.fileMappings.root (optional)
 The `root` property defines a starting directory within the library.  This affects which files are included, as well as the destination path - the relative path prefix is preserved when files are installed, but the root segments are omitted.
 
 For example, given a library:
