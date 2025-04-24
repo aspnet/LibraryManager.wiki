@@ -30,6 +30,7 @@ For advanced scenarios, a library can specify `fileMappings` which allow multipl
   "libraries": [
     {
       "library": "bootstrap@5.3.5",
+      "provider": "jsdelivr",
       "fileMappings": [ 
         {
           "root": "dist/",
