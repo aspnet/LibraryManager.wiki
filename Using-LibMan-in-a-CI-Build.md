@@ -14,6 +14,8 @@ See [LibMan MSBuild Reference](./LibMan-MSBuild-Reference) for details.
 
 You can run the CLI tool as a step before building your .NET project.  The CLI tool does not require a .csproj file, so you can use this to restore files anywhere you have a libman.json file.
 
+See [LibMan CLI Reference](./LibMan-CLI-Reference) for details about the CLI tool.
+
 Example using Azure Pipelines:
 ```
 # Install the CLI tool
