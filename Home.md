@@ -38,6 +38,9 @@ See the following pages for information on how to use LibMan in the various supp
 ### LibMan CLI
 - [LibMan CLI reference](LibMan-CLI-Reference)
 
+### LibMan MSBuild integration
+- [LibMan MSBuild reference](LibMan-MSBuild-Reference)
+
 ### Providers
 LibMan offers multiple CDNs to use as providers.  For more information, see the [Providers](Providers) documentation.
 
